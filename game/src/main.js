@@ -274,7 +274,9 @@ function updateNpcs(dt) {
   for (const npc of state.npcs) {
     const isle = ISLANDS[npc.island];
     npc.bubble = Math.max(0, npc.bubble - dt);
-    if (!state.boat.occupied && dist(npc.x, npc.y, state.player.x, state.player.y) < 230) {
+    // Speech bubbles only during play: on the title screen they collide
+    // with the big title text, and behind the finish panel they are noise.
+    if (state.mode === 'play' && !state.boat.occupied && dist(npc.x, npc.y, state.player.x, state.player.y) < 230) {
       npc.bubble = Math.max(npc.bubble, 0.4);
       npc.moving = false;
       continue;

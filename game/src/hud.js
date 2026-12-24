@@ -439,7 +439,13 @@ export function drawFinish(ctx, state, w, h) {
   ctx.font = 'bold 20px Georgia, serif';
   ctx.fillText('🏮  FESTIVAL SENJA  🏮', w / 2, h / 2 - 196);
   ctx.fillStyle = PARCHMENT;
-  ctx.font = 'bold 52px Georgia, serif';
+  // Shrink to fit inside the 660px panel instead of spilling past it.
+  let titleSize = 52;
+  ctx.font = `bold ${titleSize}px Georgia, serif`;
+  while (ctx.measureText('ALL PARCELS DELIVERED!').width > 612 && titleSize > 30) {
+    titleSize -= 2;
+    ctx.font = `bold ${titleSize}px Georgia, serif`;
+  }
   ctx.fillText('ALL PARCELS DELIVERED!', w / 2, h / 2 - 138);
   const stars = state.coins >= 320 ? 3 : state.coins >= 230 ? 2 : 1;
   ctx.font = '58px Georgia, serif';
