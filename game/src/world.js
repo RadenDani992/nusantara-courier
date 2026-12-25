@@ -90,11 +90,11 @@ function scatterOnIsland(isle, count, maxDepth) {
 export const DECOR = (() => {
   const palms = [], houses = [], rocks = [], flowers = [], lanterns = [], spiceTrees = [];
   for (const isle of ISLANDS) {
-    palms.push(...scatterOnIsland(isle, isle.theme === 'volcano' ? 14 : 30, 0.9));
+    palms.push(...scatterOnIsland(isle, isle.theme === 'volcano' ? 18 : 40, 0.9));
     rocks.push(...scatterOnIsland(isle, 12, 1.0));
-    flowers.push(...scatterOnIsland(isle, 46, 0.86));
-    lanterns.push(...scatterOnIsland(isle, 9, 0.8));
-    if (isle.theme === 'village') houses.push(...scatterOnIsland(isle, 15, 0.72));
+    flowers.push(...scatterOnIsland(isle, 64, 0.86));
+    lanterns.push(...scatterOnIsland(isle, 13, 0.8));
+    if (isle.theme === 'village') houses.push(...scatterOnIsland(isle, 19, 0.72));
     if (isle.theme === 'terraces') houses.push(...scatterOnIsland(isle, 8, 0.7));
     if (isle.theme === 'lighthouse') houses.push(...scatterOnIsland(isle, 5, 0.7));
     if (isle.theme === 'spice') spiceTrees.push(...scatterOnIsland(isle, 26, 0.84));

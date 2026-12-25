@@ -7,6 +7,7 @@ import {
   drawPalm, drawHouse, drawRock, drawLanternPost, drawSpiceTree,
   drawLighthouse, drawWayangGate, drawVolcano, drawPostOffice,
   drawMarketBoat, drawMarketStall, drawCourier, drawVillager, drawBoat,
+  drawBalloon, drawDolphin,
 } from './render-actors.js';
 
 function islandPath(ctx, isle, scale) {
@@ -29,6 +30,18 @@ function drawSea(ctx, view) {
   grad.addColorStop(1, css(mix(SKY.waterBotSunset, SKY.waterBotDusk, phase)));
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
+  // The setting sun itself, low over the western sea.
+  {
+    const sunR = 54;
+    const sunY = h * 0.16 + phase * h * 0.1;
+    const halo = ctx.createRadialGradient(w * 0.72, sunY, 4, w * 0.72, sunY, sunR * 4.2);
+    halo.addColorStop(0, `rgba(255,190,100,${0.55 - phase * 0.3})`);
+    halo.addColorStop(1, 'rgba(255,150,80,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(w * 0.72, sunY, sunR * 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(255,${Math.round(214 - phase * 60)},130,${0.95 - phase * 0.35})`;
+    ctx.beginPath(); ctx.arc(w * 0.72, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+  }
   // Sun glitter: a shimmering path of light toward the horizon.
   const sunX = w * 0.72;
   for (let i = 0; i < 46; i++) {
@@ -328,13 +341,81 @@ export function drawWorld(ctx, state, view) {
   if (!state.boat.occupied) {
     drawables.push({
       y: state.player.y,
-      draw: () => drawCourier(ctx, state.player.x, state.player.y, state.player.dirX, state.player.walkPhase, state.player.moving, state.carrying),
+      draw: () => drawCourier(ctx, state.player.x, state.player.y, state.player.dirX, state.player.walkPhase, state.player.moving, state.carrying, 1.14),
     });
   }
   drawables.sort((a, b) => a.y - b.y);
   for (const d of drawables) d.draw();
 
   state.particles.draw(ctx);
+
+  // A rain shower hangs over Pulau Rempah with a rainbow through it.
+  {
+    const rx = 2880, ry = 1560;
+    const bands = ['rgba(255,90,90,0.4)', 'rgba(255,170,70,0.4)', 'rgba(255,230,110,0.42)',
+      'rgba(120,220,140,0.4)', 'rgba(90,170,255,0.4)', 'rgba(170,120,255,0.38)'];
+    ctx.lineWidth = 17;
+    bands.forEach((color, i) => {
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.arc(rx, ry + 190, 470 - i * 18, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+    });
+    ctx.strokeStyle = 'rgba(200,230,255,0.5)';
+    ctx.lineWidth = 2.6;
+    for (let i = 0; i < 42; i++) {
+      const px = rx - 330 + ((i * 67 + Math.floor(time * 260)) % 660);
+      const py = ry - 60 + ((i * 113 + Math.floor(time * 420)) % 300);
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - 7, py + 26);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(240,244,255,0.85)';
+    for (const [dx, dy, r] of [[-260, -150, 88], [-140, -185, 104], [30, -170, 96], [190, -140, 80]]) {
+      ctx.beginPath();
+      ctx.ellipse(rx + dx, ry + dy, r, r * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Dolphins escort the boat whenever it has way on.
+  if (state.boat.speed > 70) {
+    for (let i = 0; i < 3; i++) {
+      const phaseT = ((time * 0.55 + i * 0.37) % 1 + 1) % 1;
+      const side = i % 2 ? 1 : -1;
+      const ahead = 120 - phaseT * 190;
+      const dx = state.boat.x + Math.cos(state.boat.angle) * ahead
+        + Math.cos(state.boat.angle + Math.PI / 2) * side * (86 + i * 26);
+      const dy = state.boat.y + Math.sin(state.boat.angle) * ahead
+        + Math.sin(state.boat.angle + Math.PI / 2) * side * (86 + i * 26);
+      drawDolphin(ctx, dx, dy, state.boat.angle, phaseT);
+    }
+  }
+
+  // The festival balloon drifts a slow circuit over the straits.
+  {
+    const bx = 2800 + Math.sin(time * 0.021 - 0.32) * 1500;
+    const by = 2250 + Math.cos(time * 0.017 - 0.9) * 620;
+    drawBalloon(ctx, bx, by, time);
+  }
+
+  // Landmark name pills, so every place announces itself in the world.
+  ctx.font = 'bold 25px Georgia, serif';
+  ctx.textAlign = 'center';
+  for (const lm of LANDMARKS) {
+    const label = `${lm.icon} ${lm.short}`;
+    const tw = ctx.measureText(label).width;
+    const ly = lm.y - (lm.id === 'mercusuar' ? 356 : lm.id === 'wayang' ? 300 : 196);
+    ctx.fillStyle = 'rgba(34,24,54,0.72)';
+    ctx.strokeStyle = 'rgba(255,201,77,0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(lm.x - tw / 2 - 14, ly - 27, tw + 28, 38, 19);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff3d6';
+    ctx.fillText(label, lm.x, ly);
+  }
 
   // Birds crossing the sunset.
   ctx.strokeStyle = 'rgba(43,29,58,0.75)';

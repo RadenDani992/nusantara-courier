@@ -444,6 +444,96 @@ export function drawVillager(ctx, npc, time) {
   }
 }
 
+// A festival balloon drifts over the archipelago, banner trailing —
+// visible from half the map, it makes the horizon feel inhabited.
+export function drawBalloon(ctx, x, y, time) {
+  const bob = Math.sin(time * 0.7) * 8;
+  ctx.save();
+  ctx.translate(x, y + bob);
+  ctx.fillStyle = 'rgba(35,30,70,0.16)';
+  ctx.beginPath();
+  ctx.ellipse(26, 210 - bob, 62, 17, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const stripes = ['#e4572e', '#ffc94d', '#2a9d8f', '#fff3d6', '#ef476f', '#ffc94d', '#e4572e'];
+  for (let i = 0; i < stripes.length; i++) {
+    const t0 = i / stripes.length, t1 = (i + 1) / stripes.length;
+    ctx.fillStyle = stripes[i];
+    ctx.beginPath();
+    ctx.moveTo((t0 - 0.5) * 44, 34);
+    ctx.quadraticCurveTo((t0 - 0.5) * 150, -52, (t0 - 0.5) * 60, -96);
+    ctx.lineTo((t1 - 0.5) * 60, -96);
+    ctx.quadraticCurveTo((t1 - 0.5) * 150, -52, (t1 - 0.5) * 44, 34);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(90,50,30,0.75)';
+  ctx.lineWidth = 2.5;
+  for (const dx of [-20, 20]) {
+    ctx.beginPath(); ctx.moveTo(dx, 32); ctx.lineTo(dx * 0.7, 62); ctx.stroke();
+  }
+  ctx.fillStyle = '#8a5f3a';
+  ctx.beginPath(); ctx.roundRect(-19, 62, 38, 27, 5); ctx.fill();
+  ctx.fillStyle = '#6e4a2f';
+  ctx.fillRect(-19, 62, 38, 7);
+  // Trailing banner with a parcel glyph.
+  const wave = Math.sin(time * 3.1) * 5;
+  ctx.fillStyle = '#fff3d6';
+  ctx.strokeStyle = 'rgba(140,90,40,0.8)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(19, 68);
+  ctx.quadraticCurveTo(58, 62 + wave, 96, 70 + wave);
+  ctx.lineTo(96, 92 + wave);
+  ctx.quadraticCurveTo(58, 86 + wave, 19, 90);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#b5522f';
+  ctx.font = 'bold 19px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✉ POS', 58, 84 + wave);
+  ctx.restore();
+}
+
+// Dolphins arc beside a moving boat, purely for joy.
+export function drawDolphin(ctx, x, y, angle, phase) {
+  const leap = Math.sin(phase * Math.PI);
+  ctx.save();
+  ctx.translate(x, y - leap * 34);
+  ctx.rotate(angle + (phase - 0.5) * 1.5);
+  ctx.fillStyle = '#5b8fb9';
+  ctx.beginPath();
+  ctx.moveTo(-30, 0);
+  ctx.quadraticCurveTo(-8, -15, 22, -7);
+  ctx.quadraticCurveTo(34, -3, 30, 2);
+  ctx.quadraticCurveTo(8, 11, -18, 7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#d9ecf7';
+  ctx.beginPath();
+  ctx.moveTo(-16, 6);
+  ctx.quadraticCurveTo(6, 11, 26, 2);
+  ctx.quadraticCurveTo(6, 6, -16, 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#4a7ba3';
+  ctx.beginPath();
+  ctx.moveTo(-28, 0); ctx.lineTo(-44, -13); ctx.lineTo(-40, 2); ctx.lineTo(-45, 13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-2, -11); ctx.lineTo(6, -24); ctx.lineTo(13, -9);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  if (leap < 0.25) {
+    ctx.strokeStyle = 'rgba(230,248,255,0.75)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 8, 30, 9, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+}
+
 // The perahu: curved hull, batik sail, lantern, and the courier aboard.
 export function drawBoat(ctx, boat, time, phase, carrying, walkPhase) {
   const bob = Math.sin(time * 1.8 + boat.x * 0.01) * 3;

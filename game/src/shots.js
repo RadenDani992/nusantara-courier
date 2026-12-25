@@ -23,8 +23,8 @@ export function applyShot(state, name) {
     state.boat.x = 1830; state.boat.y = 2960; state.boat.angle = -0.25;
     state.boat.occupied = false;
     state.phaseOverride = 0.16;
-    state.camera.x = 2100; state.camera.y = 2800; state.camera.zoom = 0.58;
-    state.camera.targetZoom = 0.58;
+    state.camera.x = 2090; state.camera.y = 2810; state.camera.zoom = 0.62;
+    state.camera.targetZoom = 0.62;
   } else if (name === 'boat') {
     // Sailing the strait toward Mercusuar Karang, wake trailing,
     // wind astern, route line leading to the beacon.
@@ -35,8 +35,8 @@ export function applyShot(state, name) {
     state.boat.occupied = true;
     state.player.x = state.boat.x; state.player.y = state.boat.y;
     state.phaseOverride = 0.34;
-    state.camera.x = 2520; state.camera.y = 2910; state.camera.zoom = 0.62;
-    state.camera.targetZoom = 0.62;
+    state.camera.x = 2500; state.camera.y = 2890; state.camera.zoom = 0.64;
+    state.camera.targetZoom = 0.64;
     for (let i = 0; i < 26; i++) {
       state.particles.wake(
         state.boat.x - Math.cos(state.boat.angle) * (60 + i * 13),
@@ -59,8 +59,8 @@ export function applyShot(state, name) {
     state.boat.x = 3920; state.boat.y = 3040; state.boat.angle = 0.5;
     state.boat.occupied = false;
     state.phaseOverride = 0.74;
-    state.camera.x = 4280; state.camera.y = 2820; state.camera.zoom = 0.58;
-    state.camera.targetZoom = 0.58;
+    state.camera.x = 4280; state.camera.y = 2820; state.camera.zoom = 0.64;
+    state.camera.targetZoom = 0.64;
   } else if (name === 'map') {
     // The big parchment map: whole archipelago, every landmark
     // labelled, golden route from the market to the wayang gate.
