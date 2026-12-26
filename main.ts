@@ -2,14 +2,14 @@
 // "Make the best open world game" bounty.
 //
 // The game is plain static files under game/: index.html, style.css and
-// the ES modules in game/src (config, world, audio, input, particles,
-// render-actors, render-world, hud, shots, main). It plays offline in
-// desktop Chrome with keyboard, mouse and touch: walk six sunset
-// islands, sail a perahu between them, and deliver five parcels along
-// a golden route — post office, lighthouse, floating market, wayang
-// gate, volcano — with minimap, route line and task card always on
-// screen. Every island, character, boat and note of music is drawn or
-// synthesized in code; there are no assets and no network requests.
+// the ES modules in game/src (world, engine, build, main). It is a
+// hand-written WebGL 3D world that plays offline in desktop Chrome
+// with keyboard and mouse: walk six procedural sunset islands, sail a
+// perahu between them, and deliver five parcels along a golden route
+// — post office, lighthouse, floating market, wayang gate, volcano —
+// with minimap, route line and task card always on screen. Terrain,
+// water, sky, characters, boat and music are all generated in code;
+// there are no assets, no libraries and no network requests.
 //
 // This program hands the entry in. It checks the repository layout,
 // copies game/ and screenshots/ to /output, and writes the dossier
